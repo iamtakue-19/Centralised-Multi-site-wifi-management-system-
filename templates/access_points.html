@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block title %}Access Points - WiFi Controller{% endblock %}
+{% block page_title %}Access Points{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="btn-group">
+        <button class="btn btn-outline-primary active" data-filter="all">All</button>
+        <button class="btn btn-outline-success" data-filter="approved">Approved</button>
+        <button class="btn btn-outline-warning" data-filter="pending">Pending</button>
+        <button class="btn btn-outline-secondary" data-filter="offline">Offline</button>
+        <button class="btn btn-outline-danger" data-filter="rogue">Rogue</button>
+    </div>
+    <div class="d-flex gap-2">
+        <input type="text" class="form-control" id="ap-search" placeholder="Search APs..." style="width: 250px;">
+        <a href="/discover/" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Discover New
+        </a>
+    </div>
+</div>
+
+<div class="row g-4" id="ap-grid">
+    <div class="col-12 text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2 text-muted">Loading access points...</p>
+    </div>
+</div>
+
+
+<div class="modal fade" id="apDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Access Point Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card mb-3">
+                            <div class="card-header">
+                                <h6 class="mb-0">Device Information</h6>
+                            </div>
+                            <div class="card-body" id="ap-info">
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Actions</h6>
+                            </div>
+                            <div class="card-body" id="ap-actions">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <ul class="nav nav-tabs mb-3">
+                            <li class="nav-item">
+                                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-metrics">Metrics</button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-clients">Clients</button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-config">Configuration</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="tab-metrics">
+                                <div class="row g-3 mb-3">
+                                    <div class="col-6">
+                                        <div class="metric-card">
+                                            <span class="metric-label">CPU Usage</span>
+                                            <span class="metric-value" id="metric-cpu">0%</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="metric-card">
+                                            <span class="metric-label">Memory Usage</span>
+                                            <span class="metric-value" id="metric-memory">0%</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="metric-card">
+                                            <span class="metric-label">Throughput</span>
+                                            <span class="metric-value" id="metric-throughput">0 Mbps</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="metric-card">
+                                            <span class="metric-label">Connected Clients</span>
+                                            <span class="metric-value" id="metric-clients">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <canvas id="ap-metrics-chart" height="200"></canvas>
+                            </div>
+                            <div class="tab-pane fade" id="tab-clients">
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>MAC</th>
+                                                <th>IP</th>
+                                                <th>Hostname</th>
+                                                <th>SSID</th>
+                                                <th>Signal</th>
+                                                <th>Bandwidth</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="ap-clients-list">
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="tab-config">
+                                <div id="ap-config-info">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="assignPolicyModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Assign Policy</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <select id="policySelect" class="form-select">
+                    <option value="">Loading policies...</option>
+                </select>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="submitAssignPolicy()">Assign</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/access_points.js"></script>
+{% endblock %}

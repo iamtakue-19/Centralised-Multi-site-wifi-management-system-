@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - WiFi Controller{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon bg-primary">
+                <i class="bi bi-router"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="stat-total-aps">0</h3>
+                <p>Total APs</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon bg-success">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="stat-online-aps">0</h3>
+                <p>Online APs</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon bg-warning">
+                <i class="bi bi-clock"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="stat-pending-aps">0</h3>
+                <p>Pending Approval</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-icon bg-info">
+                <i class="bi bi-people"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="stat-total-clients">0</h3>
+                <p>Connected Clients</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-xl-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Network Throughput</h5>
+                <div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-primary active" data-range="1">1H</button>
+                    <button class="btn btn-outline-primary" data-range="6">6H</button>
+                    <button class="btn btn-outline-primary" data-range="24">24H</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <canvas id="throughput-chart" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">AP Status Distribution</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="status-chart" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Recent Notifications</h5>
+                <a href="/notifications/" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div id="recent-notifications" class="notification-list-dashboard">
+                    <div class="text-center py-4 text-muted">Loading...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Top Access Points by Traffic</h5>
+                <a href="/access-points/" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div id="top-aps" class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>AP Name</th>
+                                <th>Status</th>
+                                <th>Clients</th>
+                                <th>Throughput</th>
+                            </tr>
+                        </thead>
+                        <tbody id="top-aps-body">
+                            <tr><td colspan="4" class="text-center py-4 text-muted">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

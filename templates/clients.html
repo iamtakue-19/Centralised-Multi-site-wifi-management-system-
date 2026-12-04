@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}Connected Clients - WiFi Controller{% endblock %}
+{% block page_title %}Connected Clients{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex gap-2 align-items-center">
+        <input type="text" class="form-control" id="client-search" placeholder="Search by MAC, IP, or hostname..." style="width: 300px;">
+        <select class="form-select" id="filter-ap" style="width: 200px;">
+            <option value="">All Access Points</option>
+        </select>
+    </div>
+    <div>
+        <span class="badge bg-primary fs-6" id="client-count">0 clients connected</span>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>MAC Address</th>
+                        <th>IP Address</th>
+                        <th>Hostname</th>
+                        <th>Access Point</th>
+                        <th>SSID</th>
+                        <th>Signal</th>
+                        <th>Bandwidth</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="clients-table">
+                    <tr><td colspan="9" class="text-center py-4 text-muted">Loading clients...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="clientDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Client Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-5">
+                        <h6>Connection Info</h6>
+                        <table class="table table-sm">
+                            <tbody id="client-info">
+                            </tbody>
+                        </table>
+                        
+                        <h6 class="mt-4">Bandwidth Control</h6>
+                        <div class="card card-body bg-light">
+                            <div class="form-check form-switch mb-2">
+                                <input class="form-check-input" type="checkbox" id="client-limit-enabled">
+                                <label class="form-check-label">Enable Bandwidth Limit</label>
+                            </div>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="client-limit-value" placeholder="Limit">
+                                <span class="input-group-text">Mbps</span>
+                                <button class="btn btn-primary" id="apply-limit-btn">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <h6>Application Usage</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Application</th>
+                                        <th>Category</th>
+                                        <th>Bandwidth</th>
+                                        <th>Data Used</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="client-apps">
+                                </tbody>
+                            </table>
+                        </div>
+                        <canvas id="client-bandwidth-chart" height="150"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/clients.js"></script>
+{% endblock %}

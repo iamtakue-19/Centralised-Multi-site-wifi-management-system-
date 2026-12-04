@@ -1,0 +1,237 @@
+{% extends 'base.html' %}
+
+{% block title %}Settings - WiFi Controller{% endblock %}
+{% block page_title %}Settings{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-3">
+        <div class="card">
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    <a href="#general" class="list-group-item list-group-item-action active" data-bs-toggle="list">
+                        <i class="bi bi-gear me-2"></i>General
+                    </a>
+                    <a href="#bandwidth" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                        <i class="bi bi-speedometer2 me-2"></i>Bandwidth Thresholds
+                    </a>
+                    <a href="#discovery" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                        <i class="bi bi-search me-2"></i>Discovery Settings
+                    </a>
+                    <a href="#radius" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                        <i class="bi bi-shield-lock me-2"></i>RADIUS Server
+                    </a>
+                    <a href="#api" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                        <i class="bi bi-code-slash me-2"></i>API Endpoints
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-9">
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="general">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">General Settings</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Controller Hostname</label>
+                            <input type="text" class="form-control" value="wlc.local" id="controller-hostname">
+                            <div class="form-text">FQDN used for DNS-based AP discovery</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Default Reporting Interval</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" value="30" id="default-interval">
+                                <span class="input-group-text">seconds</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">AP Offline Threshold</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" value="120" id="offline-threshold">
+                                <span class="input-group-text">seconds</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-pane fade" id="bandwidth">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Bandwidth Thresholds</h5>
+                        <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#thresholdModal">
+                            <i class="bi bi-plus-lg me-1"></i>Add Threshold
+                        </button>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Threshold</th>
+                                        <th>Action</th>
+                                        <th>Limit To</th>
+                                        <th>Policy</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="thresholds-table">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-pane fade" id="discovery">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Discovery Settings</h5>
+                    </div>
+                    <div class="card-body">
+                        <h6>DHCP Discovery (Option 43)</h6>
+                        <p class="text-muted">Configure your DHCP server to include the controller IP in Option 43 for automatic AP discovery.</p>
+                        <div class="bg-light p-3 rounded mb-4">
+                            <code>
+                                option vendor-class-identifier "Wireless Controller";<br>
+                                option vendor-encapsulated-options 01:04:C0:A8:01:01;
+                            </code>
+                        </div>
+                        
+                        <h6>DNS Discovery</h6>
+                        <p class="text-muted">APs will attempt to resolve <code>wlc.local</code> to find the controller.</p>
+                        <div class="bg-light p-3 rounded">
+                            <code>wlc.local. IN A [Controller IP Address]</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-pane fade" id="radius">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">RADIUS Server Configuration</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle me-2"></i>
+                            Configure FreeRADIUS on your server for user authentication. The controller will relay authentication requests from APs.
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Primary RADIUS Server</label>
+                                <input type="text" class="form-control" id="radius-primary" placeholder="192.168.1.10">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Port</label>
+                                <input type="number" class="form-control" value="1812" id="radius-port">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Shared Secret</label>
+                                <input type="password" class="form-control" id="radius-secret">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary">Save RADIUS Settings</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-pane fade" id="api">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">API Endpoints</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">Use these endpoints for AP integration:</p>
+                        
+                        <div class="api-endpoint mb-3">
+                            <h6><span class="badge bg-success">POST</span> /api/register/</h6>
+                            <p class="small text-muted mb-2">Register a new access point</p>
+                            <pre class="bg-light p-2 rounded small"><code>{
+  "mac_address": "AA:BB:CC:DD:EE:FF",
+  "hostname": "AP-Office-1",
+  "ip_address": "192.168.1.100",
+  "vendor": "ubiquiti",
+  "model": "UAP-AC-Pro",
+  "software_version": "6.0.15"
+}</code></pre>
+                        </div>
+                        
+                        <div class="api-endpoint mb-3">
+                            <h6><span class="badge bg-success">POST</span> /api/heartbeat/</h6>
+                            <p class="small text-muted mb-2">Send periodic status updates</p>
+                            <pre class="bg-light p-2 rounded small"><code>{
+  "mac_address": "AA:BB:CC:DD:EE:FF",
+  "uptime": 86400,
+  "cpu_usage": 25.5,
+  "memory_usage": 45.0,
+  "connected_clients": 15,
+  "tx_bytes": 1234567890,
+  "rx_bytes": 9876543210,
+  "throughput_mbps": 150.5,
+  "clients": [...]
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="thresholdModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Bandwidth Threshold</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="threshold-form">
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" id="threshold-name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Threshold (Mbps)</label>
+                        <input type="number" class="form-control" id="threshold-value" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Action</label>
+                        <select class="form-select" id="threshold-action">
+                            <option value="notify">Notify Only</option>
+                            <option value="limit">Limit Bandwidth</option>
+                            <option value="disconnect">Disconnect Client</option>
+                        </select>
+                    </div>
+                    <div class="mb-3" id="limit-to-group">
+                        <label class="form-label">Limit To (Mbps)</label>
+                        <input type="number" class="form-control" id="threshold-limit-to">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Apply to Policy (Optional)</label>
+                        <select class="form-select" id="threshold-policy">
+                            <option value="">All Policies</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="save-threshold-btn">Save Threshold</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/settings.js"></script>
+{% endblock %}

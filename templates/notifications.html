@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications - WiFi Controller{% endblock %}
+{% block page_title %}Notifications{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="btn-group">
+        <button class="btn btn-outline-primary active" data-filter="all">All</button>
+        <button class="btn btn-outline-info" data-filter="new_ap">New AP</button>
+        <button class="btn btn-outline-warning" data-filter="high_bandwidth">Bandwidth</button>
+        <button class="btn btn-outline-danger" data-filter="rogue_ap">Rogue</button>
+        <button class="btn btn-outline-secondary" data-filter="system">System</button>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn btn-outline-primary" id="mark-all-read-btn">
+            <i class="bi bi-check-all me-1"></i>Mark All Read
+        </button>
+        <select class="form-select" id="filter-unread" style="width: 150px;">
+            <option value="all">All</option>
+            <option value="unread">Unread Only</option>
+        </select>
+    </div>
+</div>
+
+<div id="notifications-list">
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2 text-muted">Loading notifications...</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/notifications.js"></script>
+{% endblock %}

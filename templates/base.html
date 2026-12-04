@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}WiFi Controller{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="wrapper">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <i class="bi bi-wifi me-2"></i>
+                <span>WiFi Controller</span>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">
+                        <i class="bi bi-speedometer2"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/discover/" class="nav-link {% if request.path == '/discover/' %}active{% endif %}">
+                        <i class="bi bi-search"></i>
+                        <span>Discover APs</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/access-points/" class="nav-link {% if request.path == '/access-points/' %}active{% endif %}">
+                        <i class="bi bi-router"></i>
+                        <span>Access Points</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/policies/" class="nav-link {% if request.path == '/policies/' %}active{% endif %}">
+                        <i class="bi bi-shield-check"></i>
+                        <span>Policies</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/clients/" class="nav-link {% if request.path == '/clients/' %}active{% endif %}">
+                        <i class="bi bi-people"></i>
+                        <span>Connected Clients</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/notifications/" class="nav-link {% if request.path == '/notifications/' %}active{% endif %}">
+                        <i class="bi bi-bell"></i>
+                        <span>Notifications</span>
+                        <span id="notification-badge" class="badge bg-danger ms-auto d-none">0</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/settings/" class="nav-link {% if request.path == '/settings/' %}active{% endif %}">
+                        <i class="bi bi-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button id="sidebar-toggle" class="btn btn-link">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h4 class="mb-0">{% block page_title %}Dashboard{% endblock %}</h4>
+                </div>
+                <div class="header-right">
+                    <div class="notification-dropdown dropdown">
+                        <button class="btn btn-link position-relative" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell"></i>
+                            <span id="header-notification-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end notification-menu">
+                            <h6 class="dropdown-header">Notifications</h6>
+                            <div id="notification-list" class="notification-list">
+                                <p class="text-muted text-center p-3">No new notifications</p>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <a href="/notifications/" class="dropdown-item text-center">View All</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-area">
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

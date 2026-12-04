@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block title %}Policies - WiFi Controller{% endblock %}
+{% block page_title %}Policy Management{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <p class="text-muted mb-0">Manage vendor-neutral policies for your access points</p>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#policyModal" onclick="openPolicyModal()">
+        <i class="bi bi-plus-lg me-1"></i>Create Policy
+    </button>
+</div>
+
+<div class="row g-4" id="policies-grid">
+    <div class="col-12 text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2 text-muted">Loading policies...</p>
+    </div>
+</div>
+
+<div class="modal fade" id="policyModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="policyModalTitle">Create Policy</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="policy-form">
+                    <input type="hidden" id="policy-id">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Policy Name</label>
+                            <input type="text" class="form-control" id="policy-name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Security Mode</label>
+                            <select class="form-select" id="policy-security">
+                                <option value="open">Open</option>
+                                <option value="wpa2-personal">WPA2-Personal</option>
+                                <option value="wpa2-enterprise" selected>WPA2-Enterprise</option>
+                                <option value="wpa3-personal">WPA3-Personal</option>
+                                <option value="wpa3-enterprise">WPA3-Enterprise</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="policy-description" rows="2"></textarea>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">SSID Configuration</h6>
+
+
+
+                    <div class="mb-3">
+                        <label class="form-label">WiFi Password</label>
+                        <input type="password"
+                            class="form-control"
+                            id="ssid-password"
+                            placeholder="Enter WiFi password">
+                    </div>
+
+                    <div id="ssid-configs">
+                        <div class="ssid-config-item card card-body mb-2">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control ssid-name" placeholder="SSID Name">
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="number" class="form-control ssid-vlan" placeholder="VLAN ID">
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select ssid-band">
+                                        <option value="dual">Dual Band</option>
+                                        <option value="2.4ghz">2.4 GHz</option>
+                                        <option value="5ghz">5 GHz</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="button" class="btn btn-outline-danger btn-remove-ssid w-100">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-outline-primary btn-sm" id="add-ssid-btn">
+                        <i class="bi bi-plus-lg me-1"></i>Add SSID
+                    </button>
+                    
+                    <h6 class="mt-4 mb-3">Bandwidth Management</h6>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="policy-bandwidth-enabled">
+                                <label class="form-check-label">Enable Bandwidth Limit</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <input type="number" class="form-control" id="policy-bandwidth-limit" placeholder="Limit (Mbps)" disabled>
+                        </div>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">RADIUS Configuration</h6>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="policy-radius-enabled">
+                        <label class="form-check-label">Enable RADIUS Authentication</label>
+                    </div>
+                    <div id="radius-config" class="d-none">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">RADIUS Server</label>
+                                <input type="text" class="form-control" id="policy-radius-server">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Port</label>
+                                <input type="number" class="form-control" id="policy-radius-port" value="1812">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Secret</label>
+                                <input type="password" class="form-control" id="policy-radius-secret">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Reporting Interval (seconds)</label>
+                            <input type="number" class="form-control" id="policy-reporting-interval" value="30" min="10" max="300">
+                        </div>
+                        <div class="col-md-6 d-flex align-items-end">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="policy-is-default">
+                                <label class="form-check-label">Set as Default Policy</label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="save-policy-btn">Save Policy</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/policies.js"></script>
+{% endblock %}
